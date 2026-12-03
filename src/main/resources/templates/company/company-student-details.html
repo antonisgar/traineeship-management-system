@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="shortcut icon" href="/images/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Traineeship Application</h1>
+    <div class="main-box">
+        <h3>Student Details</h3>
+        <table class="details-table">
+            <tbody>
+                <tr>
+                    <td>Student Name</td>
+                    <td th:text="${student.studentName}"/>
+                </tr>
+                <tr>
+                    <td>Academic Number</td>
+                    <td th:text="${student.AM}"/>
+                </tr>
+                <tr>
+                    <td>Average Grade</td>
+                    <td th:text="${student.avgGrade}"/>
+                </tr>
+                <tr>
+                    <td>Prefered Location</td>
+                    <td th:text="${student.preferedLocation}"/>
+                </tr>
+                <tr>
+                    <td>Interests</td>
+                    <td th:text="${student.studentInterests}"/>
+                </tr>
+                <tr>
+                    <td>Skills</td>
+                    <td th:text="${student.skills}"/>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+    <div class="back">
+        <a th:href="@{/company/assigned-positions}"><img src="/images/back.png"></a>
+    </div>
+<style>
+    h1 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 3rem;
+    }
+
+    h3 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 2rem;
+        margin: 0;
+    }
+
+    .main-box {
+        background-color: rgb(255, 149, 0);
+        width: fit-content;
+        margin: auto;
+        border: 5px solid black;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+
+    .details-table {
+        margin-top: 1rem;
+    }
+
+    .details-table td {
+        font-size: 1.5rem;
+        font-family: "Rubik", sans-serif;
+        padding: 0.5rem;
+        margin: 0.5rem;
+        text-align: center;
+        background-color: #4aeb98;
+        border: 3px solid black;
+    }
+    
+    .back {
+    width: fit-content;
+    margin: 1rem auto 0;
+    }
+
+    .back img {
+        width: 4rem;
+    }
+
+    .back img:hover {
+        cursor: pointer;
+        transition: 0.3s ease-in-out;
+    }
+    
+</style>
+</html>

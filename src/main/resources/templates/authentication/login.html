@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/images/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <title>Traineeship | Login</title>
+</head>
+<body>
+  
+<div class="content">
+    <h1>Traineeship Application</h1>
+    <div class="form-div">
+        <div class="centered-div">
+            <img src="/images/engineer.png">
+        </div>
+        <form method="POST" th:action="@{/login}" >
+            <div class="centered-div ">
+                <p>Username</p>
+                <input type="text" name="username" required/> <br/><br/>
+                <p>Password</p>
+                <input type="password" name="password" required/> <br/><br/>
+                <div class="centered-div ">
+                    <input class="submit-btn" type="Submit" value="Login"></button><br><br>
+                </div>
+            </div>
+            <div class="centered-div ">
+                <p class="smaller-font">Not registered? <a th:href="@{/authentication/go-to-register}">Register</a></p>
+            </div>
+        </form>
+    </div>
+</div><br>
+<div th:if="${error_register}" class="centered-div">
+    <p th:text="${error_register}"></p>
+</div>
+<div th:if="${param.error}" class="centered-div">
+    <p>Invalid username or password. Try again</p>
+</div>
+</body>
+<style>
+    h1 {
+    text-align: center;
+    font-family: "Rubik", sans-serif;
+    font-size: 3rem;
+}
+
+p {
+    font-family: "Rubik", sans-serif;
+    margin: 0;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+img {
+    width: 4rem;
+    height: auto;
+    padding-bottom: 0.5rem;
+}
+
+input {
+    border-radius: 5px;
+    font-family: "Rubik", sans-serif;
+    font-size: 1.5rem;
+}
+
+select,label {
+    font-family: "Rubik", sans-serif;
+    font-size: 1.5rem;
+}
+
+select:hover {
+    cursor: pointer;
+}
+
+.content {
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+}
+
+.centered-div {
+    width: fit-content;
+    margin: auto;
+}
+
+
+.form-div {
+    width: fit-content;
+    margin: auto;
+    background-color: rgb(255, 149, 0);
+    padding: 1rem 3rem 3rem 3rem;
+    border: 5px solid black;
+    border-radius: 1rem;
+}
+
+.smaller-font {
+    font-size: 1rem;
+}
+
+.submit-btn {
+    background-color: rgb(255, 246, 118);
+    padding: 0.5rem;
+}
+
+.submit-btn:hover {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: 0.2s ease-in-out;
+}
+</style>
+</html>

@@ -1,0 +1,13 @@
+create table company (password varchar(50), username varchar(50) not null, company_location varchar(100) not null, company_name varchar(100) not null, role enum ('COMPANY','PROFESSOR','STUDENT'), primary key (username)) engine=InnoDB;
+create table evaluation (effectiveness integer, efficiency integer, id integer not null auto_increment, motivation integer, traineeship_position_id integer not null, evaluation_type varchar(50) not null, primary key (id)) engine=InnoDB;
+create table professor (password varchar(50), username varchar(50) not null, professor_interests varchar(100), professor_name varchar(100) not null, role enum ('COMPANY','PROFESSOR','STUDENT'), primary key (username)) engine=InnoDB;
+create table student (assigned_position_id integer, avg_grade float(53) not null, looking_for_traineeship bit not null, am varchar(20) not null, password varchar(50), username varchar(50) not null, preferred_location varchar(100), skills varchar(100), student_interests varchar(100), student_name varchar(100) not null, role enum ('COMPANY','PROFESSOR','STUDENT'), primary key (username)) engine=InnoDB;
+create table traineeship_position (id integer not null auto_increment, is_assigned bit, pass_fail_grade bit, company_username varchar(50) not null, student_username varchar(50) not null, supervisor_username varchar(50) not null, description varchar(100), from_date varchar(100) not null, skills varchar(100), student_logbook varchar(100), title varchar(100) not null, to_date varchar(100) not null, topics varchar(100), primary key (id)) engine=InnoDB;
+create table user (password varchar(50), username varchar(50) not null, role enum ('COMPANY','PROFESSOR','STUDENT'), primary key (username)) engine=InnoDB;
+alter table student add constraint UKtcwt5o5du6x47d8mp0sidr920 unique (assigned_position_id);
+alter table student add constraint UKgbfffdbp51ektetrsdofcnp5s unique (am);
+alter table evaluation add constraint FKtqfmu8xiuug1ph11sprddcgoc foreign key (traineeship_position_id) references traineeship_position (id);
+alter table student add constraint FKqccww6ka2wir2dk07c3gxsgut foreign key (assigned_position_id) references traineeship_position (id);
+alter table traineeship_position add constraint FK5oau8t20jh71m23sroy1fguee foreign key (company_username) references company (username);
+alter table traineeship_position add constraint FKc4eldyw8xrjk4jlc0u9nuht9 foreign key (student_username) references student (username);
+alter table traineeship_position add constraint FK51j9yaskiibd4jyxvld3u2dup foreign key (supervisor_username) references professor (username);

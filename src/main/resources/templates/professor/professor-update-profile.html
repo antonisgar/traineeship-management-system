@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/images/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <title>Update Profile</title>
+</head>
+<body>
+
+<div class="content">
+    <h1>Traineeship Application</h1>
+    <div class="form-div">
+        <h3>Update Profile</h3>
+        <form method="POST" th:action="@{/professor/update-profile}" th:object="${professor}">
+            <div class="centered-div ">
+                <p>Full Name</p>
+                <input th:field="*{professorName}" type="text" name="professor-name" required/> <br/><br/>
+                <p>Interests</p>
+                <input th:field="*{professorInterests}" type="text" name="professor-interests" required/> <br/><br/>
+                <div class="centered-div ">
+                    <input class="submit-btn" type="Submit" value="Update"></button><br><br>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+<div class="homepage">
+    <a th:href="@{/professor/professor-home}"><img src="/images/homepage.png"></a>
+</div>
+<style>
+    h1 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 3rem;
+    }
+
+    h3 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 2rem;
+        margin: 0;
+    }
+
+    .content {
+        width: fit-content;
+        height: fit-content;
+        margin: auto;
+    }
+
+    .content h3 {
+        margin-bottom: 1rem;
+    }
+
+    .centered-div {
+        width: fit-content;
+        margin: auto;
+    }
+
+    .form-div {
+        width: fit-content;
+        margin: auto;
+        background-color: rgb(255, 149, 0);
+        padding: 1rem 3rem 1rem 3rem;
+        border: 5px solid black;
+        border-radius: 1rem;
+    }
+
+    .smaller-font {
+        font-size: 1rem;
+    }
+
+    .submit-btn {
+        background-color: rgb(255, 246, 118);
+        padding: 0.5rem;
+    }
+
+    .submit-btn:hover {
+        cursor: pointer;
+        opacity: 0.7;
+        transition: 0.2s ease-in-out;
+    }
+
+    .content input {
+        border-radius: 5px;
+        font-family: "Rubik", sans-serif;
+        font-size: 1.5rem;
+    }
+    .content p {
+        font-family: "Rubik", sans-serif;
+        margin: 0;
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+    .homepage {
+        width: fit-content;
+        margin: 1rem auto 0;
+    }
+
+    .homepage img {
+        width: 4rem;
+    }
+
+    .homepage img:hover {
+        cursor: pointer;
+        transition: 0.3s ease-in-out;
+    }
+    
+</style>
+</html>

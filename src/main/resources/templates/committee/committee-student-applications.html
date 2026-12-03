@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Students</title>
+    <link rel="shortcut icon" href="/images/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Traineeship Application</h1>
+    <div class="main-box">
+        <h3>Applicant Students</h3>
+        <div class="applications-list">
+            <table th:if="${!students.isEmpty()}" class="names-table">
+                <tbody>               
+                    <tr th:each="tempStudent: ${students}">
+                    	<form th:action="@{/committee/show-positions(student_id=${tempStudent.username})}" method="GET">
+                    		<input type="hidden" name="student_id" th:value="${tempStudent.username}" />
+	                        <td th:text="${tempStudent.studentName}"/>
+	                        <td><a th:href="@{/committee/show-student-details(student_id=${tempStudent.username})}"><div class="action-btn">Details</div></a></td>
+	                        <td>
+								<div class="select-div">
+									<select name="strategy" class="inline-item">
+	                        			<option value="default">No Strategy</option>
+	                                	<option value="interests">Interests</option>
+	                                	<option value="location">Location</option>
+	                                	<option value="composite">Composite</option>
+	                        		</select>
+								</div>
+	                        	<button class="inline-item" type="submit">Find Position</button>
+	                        </td>
+                        </form>
+                    </tr>    
+                </tbody>
+            </table>
+        </div>
+        <p th:if="${students.isEmpty()}">No Applicant Students Found</p>
+    </div>
+    <div class="homepage">
+        <a th:href="@{/committee/committee-home}"><img src="/images/homepage.png"></a>
+    </div>
+</body>
+<style>
+    h1 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 3rem;
+    }
+
+    h3 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 2rem;
+        margin: 0;
+    }
+    
+    a {
+    	text-decoration: none;
+    	color: black;
+    }
+
+    .main-box {
+        background-color: rgb(255, 149, 0);
+        width: fit-content;
+        margin: auto;
+        border: 5px solid black;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+
+    .applications-list {
+        width: fit-content;
+        margin: auto;
+        font-family: "Rubik", sans-serif;
+        text-align: center;
+        font-size: 1.5rem;
+        padding: 1rem;
+    }
+
+    .names-table td {
+        border: 3px solid black;
+        background-color: #a0c958;
+    }
+
+    .applications-list td {
+        padding: 0.5rem;
+    }
+
+    .applications-list button {
+        background-color: #FFEB3B;
+        font-family: "Rubik", sans-serif;
+        font-size: 1.5rem;
+        border-radius: 5px;
+    }
+    
+    .action-btn {
+	    background-color: #FFEB3B;
+	    font-family: "Rubik", sans-serif;
+	    font-size: 1.5rem;
+	    border: 2px solid black;
+	    border-radius: 5px;
+	    padding: 0.25rem;
+    }
+    
+    .action-btn:hover {
+    	cursor: pointer;
+        opacity: 0.75;
+    }
+
+    .applications-list button:hover {
+        cursor: pointer;
+        opacity: 0.75;
+    }
+
+    .homepage {
+        width: fit-content;
+        margin: 1rem auto 0;
+    }
+
+    .homepage img {
+        width: 4rem;
+    }
+
+    .homepage img:hover {
+        cursor: pointer;
+        transition: 0.3s ease-in-out;
+    }
+    
+    #del {
+    	background-color: rgb(255, 37, 37);
+    }
+    
+    p {
+    	text-align: center;
+    	font-family: "Rubik", sans-serif;
+    	font-size: 1.5rem;
+    	font-weight: 500;
+    	color: rgb(163, 6, 6);
+    }
+    
+    .select-div {
+    	width: fit-content;
+    	margin: auto;
+    }
+    
+    .select-div select {
+        font-family: "Rubik", sans-serif;
+        font-size: 1.5rem;
+        text-align: center;
+    }
+    
+</style>
+</html>

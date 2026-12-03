@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <link rel="shortcut icon" href="/images/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Traineeship Application</h1>
+    <div class="main-box">
+        <div class="top-part">
+            <div class="top-text">
+                <p th:text="'Username: ' + ${student.username}"></p>
+                <p th:text="'Role: ' + ${student.role}"></p>
+            </div>
+            <img src="/images/student.png">
+        </div>
+        <div class="button-part">
+			<a th:href="@{/student/go-to-update-profile}">
+			<div class="button" id="button-1">
+                <p>Profile Management</p>
+            </div>
+            </a>
+			<a th:href="@{/student/profile}">
+			<div class="button" id="button-2">
+                <p>My Profile</p>
+            </div>
+            </a>
+			<a th:href="@{/student/my-position}">
+			<div th:if="${student.assignedTraineeship != null}" class="button" id="button-3">
+                <p>My Traineeship Position</p>
+            </div>
+            </a>
+			<a th:href="@{/student/logbook}">
+			<div th:if="${student.assignedTraineeship != null}" class="button" id="button-4">
+                <p>My Logbook</p>
+            </div>
+            </a>
+            <a th:href="@{/student/show-notifications}">
+			<div class="button" id="button-5">
+                <p>Notifications</p>
+            </div>
+            </a>
+            <p class="more" id="first-more" th:if="${student.assignedTraineeship == null}">More options will appear after</p>
+            <p class="more" th:if="${student.assignedTraineeship == null}">you get assigned a position!</p>
+			<a onclick="return confirm('Are you sure you want to logout?')" th:href="@{/logout}">
+			<div class="button" id="logout-button">
+                <p>Logout</p>
+            </div>
+            </a>
+
+        </div>
+    </div>
+</body>
+<style>
+    h1 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 3rem;
+    }
+
+    h3 {
+        text-align: center;
+        font-family: "Rubik", sans-serif;
+        font-size: 2rem;
+        margin: 0;
+    }
+
+    img {
+        width: 7.5rem;
+        height: auto;
+    }
+
+    img:hover {
+        opacity: 0.75;
+    }
+    
+    a {
+    	text-decoration:none;
+    	color: black;
+    }
+
+    .main-box {
+        background-color: rgb(255, 149, 0);
+        width: fit-content;
+        margin: auto;
+        border: 5px solid black;
+        border-radius: 1rem;
+        padding: 1rem;
+    }
+
+    .top-part {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        width: fit-content;
+        margin: auto;
+    }
+
+    .top-text {
+        display: flex;
+        flex-direction: column;
+        border: 3px solid black;
+        border-radius: 1rem;
+        padding: 0.5rem;
+        background-color: rgb(252, 252, 107);
+    }
+
+    .top-text p {
+        font-size: 2rem;
+        font-family: "Rubik", sans-serif;
+        text-align: center;
+        margin: 0;
+    }
+
+    .button-part {
+        width: fit-content;
+        margin: 0.5rem auto auto auto;
+        padding: 1rem;
+    }
+
+    .button {
+        padding: 1rem;
+        margin: 0.5rem;
+        border: 3px solid black;
+        border-radius: 0.5rem;
+    }
+
+    .button p {
+        font-size: 2.5rem;
+        font-family: "Rubik", sans-serif;
+        text-align: center;
+        margin: 0;
+        font-weight: 450;
+    }
+
+    .button:hover {
+        cursor: pointer;
+        opacity: 0.6;
+        transition: 0.3 ease-in-out;
+    }
+
+    #button-1 {
+        background-color: #80bfff;
+    }
+
+    #button-2 {
+        background-color: #ff6666;
+    }
+
+    #button-3 {
+        background-color: #a0c958;
+    }
+
+    #button-4 {
+        background-color: #ff80df;
+    }
+    
+    #button-5 {
+        background-color: rgb(246, 240, 60);
+    }
+    
+
+    #logout-button {
+        background-color: red;
+        width: 10rem;
+        width: fit-content;
+        margin: 1.5rem auto 0;
+    }
+
+    #logout-button p {
+        font-size: 2rem;
+    }
+    
+    .more {
+    	text-align: center;
+    	font-family: "Rubik", sans-serif;
+    	font-size: 1.5rem;
+    	font-weight: 500;
+    	color: #004d00;
+    	margin: 0;
+    }
+    
+    #first-more {
+    	margin-top: 1.25rem;
+    }
+    
+</style>
+</html>
